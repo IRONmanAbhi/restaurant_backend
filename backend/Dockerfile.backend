@@ -1,0 +1,17 @@
+FROM node:22-alpine
+
+# Set working directory
+WORKDIR /app
+
+# Install dependencies (including seed deps)
+COPY package*.json ./
+RUN npm install
+
+# Copy source code
+COPY . .
+
+# Expose backend port
+EXPOSE 5000
+
+# Run seed first, then start server
+CMD ["sh", "-c", "npm run seed && npm start"]
